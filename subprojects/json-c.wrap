@@ -1,6 +1,6 @@
 [wrap-git]
 url = https://github.com/json-c/json-c.git
-revision = HEAD
+revision = json-c-0.19-20260627
 depth = 1
 
 [provide]
