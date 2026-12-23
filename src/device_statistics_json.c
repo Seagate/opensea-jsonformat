@@ -126,7 +126,7 @@ M_NODISCARD static eReturnValues create_Node_For_Seagate_Statistic(eStatisticsTy
     }
     else
     {
-        if (0 != safe_strcpy(valueString, MAX_SEAGATE_VALUE_STRING_LENGHT, "Not Avaliable"))
+        if (0 != safe_strcpy(valueString, MAX_SEAGATE_VALUE_STRING_LENGHT, "Not Available"))
         {
             perror("Error copying string to valueString");
         }
@@ -991,7 +991,7 @@ M_NODISCARD static eReturnValues create_JSON_Output_For_ATA_Device_Statistics(
         RETURN_ON_DEVICE_STATISTICS_JSON_ERROR_ROOT(
             rootNode, create_Node_For_Statistic(STATISTICS_TYPE_COUNT, zonedDeviceStatistics,
                                                 deviceStatictics->sataStatistics.minimumEmptyZones,
-                                                "Minumum Empty Zones", M_NULLPTR, false));
+                                                "Minimum Empty Zones", M_NULLPTR, false));
         RETURN_ON_DEVICE_STATISTICS_JSON_ERROR_ROOT(
             rootNode, create_Node_For_Statistic(STATISTICS_TYPE_COUNT, zonedDeviceStatistics,
                                                 deviceStatictics->sataStatistics.maximumNonSequentialZones,
@@ -1588,7 +1588,7 @@ M_NODISCARD static eReturnValues create_JSON_Output_For_SCSI_Device_Statistics(
         RETURN_ON_DEVICE_STATISTICS_JSON_ERROR_ROOT(
             rootNode, create_Node_For_Statistic(STATISTICS_TYPE_COUNT, logicalBlockProvisioningStatistics,
                                                 deviceStatictics->sasStatistics.deduplicatedLBAResourceCount,
-                                                "De-duplicted LBA Resource Count", M_NULLPTR, false));
+                                                "De-duplicated LBA Resource Count", M_NULLPTR, false));
         RETURN_ON_DEVICE_STATISTICS_JSON_ERROR_ROOT(
             rootNode, create_Node_For_Statistic(STATISTICS_TYPE_COUNT, logicalBlockProvisioningStatistics,
                                                 deviceStatictics->sasStatistics.compressedLBAResourceCount,
@@ -2060,7 +2060,7 @@ M_NODISCARD static eReturnValues create_JSON_Output_For_SCSI_Device_Statistics(
         RETURN_ON_DEVICE_STATISTICS_JSON_ERROR_ROOT(
             rootNode, create_Node_For_Statistic(STATISTICS_TYPE_SCSI_TIME_INTERVAL, generalAndPerformanceStatistics,
                                                 deviceStatictics->sasStatistics.timeIntervalDescriptor,
-                                                "Time Interval Desriptor", M_NULLPTR, false));
+                                                "Time Interval Descriptor", M_NULLPTR, false));
         RETURN_ON_DEVICE_STATISTICS_JSON_ERROR_ROOT(
             rootNode, create_Node_For_Statistic(STATISTICS_TYPE_COUNT, generalAndPerformanceStatistics,
                                                 deviceStatictics->sasStatistics.numberOfReadFUACommands,
@@ -2178,7 +2178,7 @@ M_NODISCARD static eReturnValues create_JSON_Output_For_SCSI_Device_Statistics(
         RETURN_ON_DEVICE_STATISTICS_JSON_ERROR_ROOT(
             rootNode, create_Node_For_Statistic(STATISTICS_TYPE_COUNT, zonedDeviceStatistics,
                                                 deviceStatictics->sasStatistics.minimumEmptyZones,
-                                                "Minumum Empty Zones", M_NULLPTR, false));
+                                                "Minimum Empty Zones", M_NULLPTR, false));
         RETURN_ON_DEVICE_STATISTICS_JSON_ERROR_ROOT(
             rootNode, create_Node_For_Statistic(STATISTICS_TYPE_COUNT, zonedDeviceStatistics,
                                                 deviceStatictics->sasStatistics.maximumNonSequentialZones,
@@ -2273,14 +2273,14 @@ M_NODISCARD static eReturnValues create_JSON_Output_For_SCSI_Device_Statistics(
                                           deviceStatictics->sasStatistics.sasProtStats.sasStatsPerPort[portIter]
                                               .perPhy[phyIter]
                                               .runningDisparityErrorCount,
-                                          "Running Disparit Error Count", M_NULLPTR, false));
+                                          "Running Disparity Error Count", M_NULLPTR, false));
                         RETURN_ON_DEVICE_STATISTICS_JSON_ERROR_ROOT(
                             rootNode, create_Node_For_Statistic(
                                           STATISTICS_TYPE_COUNT, portPhyNode,
                                           deviceStatictics->sasStatistics.sasProtStats.sasStatsPerPort[portIter]
                                               .perPhy[phyIter]
                                               .lossOfDWORDSynchronizationCount,
-                                          "Loss of Dword Snchronization Count", M_NULLPTR, false));
+                                          "Loss of Dword Synchronization Count", M_NULLPTR, false));
                         RETURN_ON_DEVICE_STATISTICS_JSON_ERROR_ROOT(
                             rootNode, create_Node_For_Statistic(
                                           STATISTICS_TYPE_COUNT, portPhyNode,
@@ -2309,12 +2309,12 @@ M_NODISCARD static eReturnValues create_JSON_Output_For_SCSI_Device_Statistics(
         RETURN_ON_DEVICE_STATISTICS_JSON_ERROR_ROOT(
             rootNode, create_Node_For_Seagate_Statistic(STATISTICS_TYPE_COUNT, segateDeviceStatistics,
                                                         seagateDeviceStatistics->sasStatistics.sanitizeCryptoEraseCount,
-                                                        "Sanitize Crypo Erase Count"));
+                                                        "Sanitize Crypto Erase Count"));
         RETURN_ON_DEVICE_STATISTICS_JSON_ERROR_ROOT(
             rootNode,
             create_Node_For_Seagate_Statistic(STATISTICS_TYPE_TIME_MINUTES, segateDeviceStatistics,
                                               seagateDeviceStatistics->sasStatistics.sanitizeCryptoEraseTimeStamp,
-                                              "Sanitize Crypo Erase Requested Time"));
+                                              "Sanitize Crypto Erase Requested Time"));
 
         RETURN_ON_DEVICE_STATISTICS_JSON_ERROR_ROOT(
             rootNode,
