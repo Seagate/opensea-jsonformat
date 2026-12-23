@@ -132,7 +132,7 @@ M_NODISCARD static eReturnValues create_Node_For_UINT64_Hex_From_2_QWords(json_o
     if (valueQword != M_NULLPTR)
     {
         uint64_t finalData =
-            M_DWordsTo8ByteValue(w_swap_32(M_DoubleWord0(valueQword[0])), w_swap_32(M_DoubleWord0(valueQword[1])));
+            dwords_To_Uint64(w_swap_32(M_DoubleWord0(valueQword[0])), w_swap_32(M_DoubleWord0(valueQword[1])));
         DECLARE_ZERO_INIT_ARRAY(char, finalASCIIValue, MAX_UINT64_TO_HEX_STRING_LENGTH);
         M_IGNORE_SAFE_INT_CALL(
             snprintf_err_handle(finalASCIIValue, MAX_UINT64_TO_HEX_STRING_LENGTH, "0x%016" PRIX64 "", finalData),
