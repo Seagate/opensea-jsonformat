@@ -17,6 +17,9 @@
 
 #include "jsonformat_common.h"
 
+#define SMART_ATTRIBUTES_JSON_GENERATION_ERROR                                                                         \
+    JSON_GENERATION_ERROR("SMART Attributes", "Something went wrong generating JSON SMART attributes")
+
 #if defined(__cplusplus)
 extern "C"
 {
@@ -26,10 +29,11 @@ extern "C"
     M_PARAM_RO(2)
     M_PARAM_RO(3)
     M_PARAM_WO(4)
-    OPENSEA_JSONFORMAT_API eReturnValues create_JSON_Output_For_SMART_Attributes(const tDevice* M_NONNULL device,
-                                                                                 const char*   M_NONNULL utilityName,
-                                                                                 const char*   M_NONNULL buildVersion,
-                                                                                 char*M_NONNULL* M_NULLABLE jsonFormat);
+    OPENSEA_JSONFORMAT_API eReturnValues
+    create_JSON_Output_For_SMART_Attributes(const tDevice* M_NONNULL    device,
+                                            const char* M_NONNULL       utilityName,
+                                            const char* M_NONNULL       buildVersion,
+                                            char* M_NONNULL* M_NULLABLE jsonFormat);
 
 #if defined(__cplusplus)
 }

@@ -17,6 +17,9 @@
 #pragma once
 #include "jsonformat_common.h"
 
+#define DRIVE_INFORMATION_JSON_GENERATION_ERROR                                                                        \
+    JSON_GENERATION_ERROR("Drive Information", "Something went wrong generating JSON drive information")
+
 #if defined(__cplusplus)
 extern "C"
 {
@@ -26,11 +29,12 @@ extern "C"
     M_PARAM_RO(3)
     M_PARAM_RO(4)
     M_PARAM_WO(5)
-    OPENSEA_JSONFORMAT_API eReturnValues create_JSON_Output_For_Drive_Information(const tDevice* M_NONNULL device,
-                                                                                  bool           showChildInformation,
-                                                                                  const char*    M_NONNULL utilityName,
-                                                                                  const char*    M_NONNULL buildVersion,
-                                                                                  char*M_NONNULL* M_NULLABLE           jsonFormat);
+    OPENSEA_JSONFORMAT_API eReturnValues
+    create_JSON_Output_For_Drive_Information(const tDevice* M_NONNULL    device,
+                                             bool                        showChildInformation,
+                                             const char* M_NONNULL       utilityName,
+                                             const char* M_NONNULL       buildVersion,
+                                             char* M_NONNULL* M_NULLABLE jsonFormat);
 #if defined(__cplusplus)
 }
 #endif

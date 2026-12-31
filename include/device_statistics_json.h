@@ -19,6 +19,9 @@
 #include "jsonformat_common.h"
 #include "seagate_operations.h"
 
+#define DEVICE_STATISTICS_JSON_GENERATION_ERROR                                                                        \
+    JSON_GENERATION_ERROR("Device Statistics", "Something went wrong generating JSON device statistics")
+
 #if defined(__cplusplus)
 extern "C"
 {
@@ -31,13 +34,13 @@ extern "C"
     M_PARAM_RO(6)
     M_PARAM_WO(7)
     OPENSEA_JSONFORMAT_API eReturnValues
-    create_JSON_Output_For_Device_Statistics(const tDevice*        M_NONNULL     device,
-                                             ptrDeviceStatistics    M_NONNULL    deviceStatictics,
+    create_JSON_Output_For_Device_Statistics(const tDevice* M_NONNULL              device,
+                                             ptrDeviceStatistics M_NONNULL         deviceStatictics,
                                              ptrSeagateDeviceStatistics M_NULLABLE seagateDeviceStatistics,
-                                             bool                       seagateDeviceStatisticsAvailable,
-                                             const char*            M_NONNULL    utilityName,
-                                             const char*            M_NONNULL    buildVersion,
-                                             char*M_NONNULL* M_NULLABLE           jsonFormat);
+                                             bool                                  seagateDeviceStatisticsAvailable,
+                                             const char* M_NONNULL                 utilityName,
+                                             const char* M_NONNULL                 buildVersion,
+                                             char* M_NONNULL* M_NULLABLE           jsonFormat);
 
 #if defined(__cplusplus)
 }
