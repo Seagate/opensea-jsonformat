@@ -467,6 +467,39 @@ M_NODISCARD static eReturnValues create_Node_For_Helium_Pressure_QWord(json_obje
     return SUCCESS;
 }
 
+M_NODISCARD static eReturnValues create_Node_For_Helium_Pressure_Value_QWord(json_object* node,
+                                                                       const char*  nodeName,
+                                                                       uint64_t     valueQword)
+{
+    uint8_t status = get_Farm_Status_Byte(valueQword);
+    if ((status & FARM_FIELD_SUPPORTED_BIT) > 0)
+    {
+        bool format = M_ToBool(M_Byte6(valueQword) & BIT0);
+        DECLARE_ZERO_INIT_ARRAY(char, value, MAX_UINT64_TO_DEC_STRING_LENGTH);
+        if (format)
+        {
+            if ((status & FARM_FIELD_VALID_BIT) > 0)
+            {
+                uint64_t heliumPressureValue = get_Farm_Qword_Data(valueQword);
+                M_IGNORE_SAFE_INT_CALL(snprintf_err_handle(value, MAX_UINT64_TO_DEC_STRING_LENGTH, "%" PRIu64 "", heliumPressureValue),
+                                   "FARM JSON destination buffer is sized for the fixed display format");
+            }
+            else
+            {
+                M_IGNORE_SAFE_INT_CALL(snprintf_err_handle(value, MAX_UINT64_TO_DEC_STRING_LENGTH, "Invalid"),
+                                   "FARM JSON destination buffer is sized for the fixed display format");
+            }
+        }
+        else
+        {
+            M_IGNORE_SAFE_INT_CALL(snprintf_err_handle(value, MAX_UINT64_TO_DEC_STRING_LENGTH, "Not reported"),
+                               "FARM JSON destination buffer is sized for the fixed display format");
+        }
+        return add_JSON_Object(node, nodeName, json_object_new_string(value));
+    }
+    return SUCCESS;
+}
+
 M_NODISCARD static eReturnValues create_Node_For_INT64_From_QWord(json_object* node,
                                                                   const char*  nodeName,
                                                                   uint64_t     valueQword)
@@ -1758,6 +1791,8 @@ M_NODISCARD static eReturnValues create_Node_For_FARM_Reliability_Statistics_Pag
         RETURN_ON_FARM_ERROR(create_Node_For_Helium_Pressure_QWord(reliabilityNode, "Helium Pressure Threshold",
                                                                    reliability->heliumPressureThresholdTrip, "Tripped",
                                                                    "Not Tripped"));
+        RETURN_ON_FARM_ERROR(create_Node_For_Helium_Pressure_Value_QWord(reliabilityNode, "Helium Pressure", 
+                                                                    reliability->heliumPressureThresholdTrip));
         RETURN_ON_FARM_ERROR(create_Node_For_Head_Data_From_QWords(reliabilityNode, "# DOS Ought To Scan",
                                                                    reliability->dosOughtScanCountByHead, headCount,
                                                                    FARM_BY_HEAD_TO_UINT64_FROM_QWORD, 0.0));
