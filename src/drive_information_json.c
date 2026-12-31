@@ -2133,8 +2133,11 @@ M_NODISCARD static eReturnValues create_JSON_Node_For_NVMe_Device_Information(js
             for (uint8_t i = UINT8_C(0); i < 16; ++i)
             {
                 DECLARE_ZERO_INIT_ARRAY(char, temp, MAX_UINT8_TO_HEX_STRING_LENGTH);
+                // NOTE: must print the namespace's NGUID (matches the console path in drive_info.c), not the
+                // controller's FGUID copied here by a previous copy/paste.
                 M_IGNORE_SAFE_INT_CALL(snprintf_err_handle(temp, MAX_UINT8_TO_HEX_STRING_LENGTH, "%02" PRIX8,
-                                                           driveInfo->controllerData.fguid[i]),
+                                                           driveInfo->namespaceData
+                                                               .namespaceGloballyUniqueIdentifier[i]),
                                        "JSON field buffer is sized for the fixed display format");
                 M_IGNORE_SAFE_ERRNO_CALL(safe_strcat(nguid, sizeof(nguid), temp),
                                          "sixteen two-character hexadecimal values fit in nguid");
